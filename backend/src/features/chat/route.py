@@ -10,3 +10,9 @@ chat_router = APIRouter()
 async def chat(req: ChatRequest, service: ChatService = Depends(get_chat_service)):
     reply = await service.get_reply(req.message)
     return {"reply": reply}
+
+
+@chat_router.delete("/")
+async def chat(service: ChatService = Depends(get_chat_service)):
+    service.clear_history()
+    return {}
